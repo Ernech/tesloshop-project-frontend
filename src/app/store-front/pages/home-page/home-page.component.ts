@@ -9,11 +9,12 @@ import { SidebarFilter } from '@store-front/components/sidebar-filter/sidebar-fi
 import { ProductQueryOptions, ValidCategory, ValidGender, ValidSize } from '@products/interfaces/filters.interface';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
+import { ProductCardSkeletonLoader } from '@store-front/components/product-card-skeleton-loader/product-card-skeleton-loader';
 
 
 @Component({
   selector: 'app-home-page',
-  imports: [ProductCardComponent, PaginationComponent, SplitHero, SidebarFilter],
+  imports: [ProductCardComponent, PaginationComponent, SplitHero, SidebarFilter, ProductCardSkeletonLoader],
   templateUrl: './home-page.component.html',
 })
 export class HomePageComponent {
@@ -21,7 +22,7 @@ export class HomePageComponent {
   private productsService = inject(ProductsService);
   private router = inject(Router);
   route = inject(ActivatedRoute);
-
+  protected readonly skeletonItems = Array.from({ length: 12 }, (_, i) => i);
   paginationService = inject(PaginationService);
   activeFilters = toSignal(
     this.route.queryParamMap.pipe(
