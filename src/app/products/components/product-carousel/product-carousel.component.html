@@ -1,26 +1,30 @@
-<div class="swiper" #swiperDiv>
-  <!-- Additional required wrapper -->
-  <div class="swiper-wrapper">
-    <!-- Slides -->
-    @for (image of images(); track image) {
-      <div class="swiper-slide">
-        <img [src]="image | productImage" alt="Product"
-        class="w-full object-cover">
-      </div>
-    }@empty {
-      <div class="swiper-slide">
-        <img [src]=" null | productImage" alt="Product"
-        class="w-full object-cover">
+<div class="relative w-full max-w-2xl mx-auto overflow-hidden rounded-xl shadow-lg">
+
+  <div
+    #carouselTrack
+    (scroll)="onScroll()"
+    class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar"
+  >
+    @for (image of images(); track image; let i = $index) {
+      <div class="w-full h-full shrink-0 snap-center">
+        <img
+          [src]="image | productImage"
+          alt="Product Image"
+          class="w-full h-64 md:h-full object-cover"
+        />
       </div>
     }
   </div>
-  <!-- If we need pagination -->
-  <div class="swiper-pagination"></div>
 
-  <!-- If we need navigation buttons -->
-  <div class="swiper-button-prev"></div>
-  <div class="swiper-button-next"></div>
-
-  <!-- If we need scrollbar -->
-  <div class="swiper-scrollbar"></div>
+  <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+    @for (image of images(); track image; let i = $index) {
+      <button
+        type="button"
+        [attr.aria-label]="'Slide ' + (i + 1)"
+        (click)="goToSlide(i)"
+        class="h-3 rounded-full transition-all duration-300"
+        [class]="activeIndex() === i ? 'w-6 bg-black' : 'w-3 bg-gray-400 hover:bg-gray-500'"
+      ></button>
+    }
+  </div>
 </div>

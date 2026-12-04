@@ -1,17 +1,20 @@
-@if(productResource.isLoading()){
-  <div class="flex justify-center items-center h-screen">
-    <span class="loading loading-spinner loading-lg"></span>
-  </div>
-}
+<div class="mt-5 px-10">
+  @if(productResource.isLoading()){
+    <div class="flex justify-center items-center h-screen">
+      <span class="loading loading-spinner loading-lg"></span>
+    </div>
+  }
 
-@if(productResource.hasValue()) {
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 px-10">
-    <product-carousel [images]="productResource.value().images"/>
-   <div>
-     <h2 class="text-2xl font-bold font-montserrat">{{productResource.value().title}}</h2>
-     <div class="divider"></div>
-     <p>{{productResource.value().description}}</p>
-   </div>
-  </div>
-
-}
+  @if(productResource.hasValue()) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 px-10">
+      <product-carousel [images]="productResource.value().images"/>
+     <div>
+       <h2 class="text-2xl text-secondary font-bold font-montserrat">{{productResource.value().title}}</h2>
+       <p class="font-montserrat text-justify">{{productResource.value().description}}</p>
+       <div class="divider"></div>
+        <span class="text-4xl font-extrabold text-secondary">{{productResource.value().price| currency:'USD':'symbol':'1.2-2'}}</span><br/>
+       <button class="btn btn-secondary font-montserrat text-white px-5 py-1">Add To Card</button>
+     </div>
+    </div>
+  }
+</div>
