@@ -1,4 +1,4 @@
-<div class="mt-5 px-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 font-montserrat">
   @if(productResource.isLoading()){
     <div class="flex justify-center items-center h-screen">
       <span class="loading loading-spinner loading-lg"></span>
@@ -6,13 +6,54 @@
   }
 
   @if(productResource.hasValue()) {
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 px-10">
-      <product-carousel [images]="productResource.value().images"/>
-     <div>
-       <h2 class="text-2xl text-secondary font-bold font-montserrat">{{productResource.value().title}}</h2>
-       <p class="font-montserrat text-justify">{{productResource.value().description}}</p>
+    @let product = productResource.value();
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-7 bg-base-200/50 rounded-2xl p-4">
+        <product-carousel [images]="product.images"/>
+      </div>
+     <div class="lg:col-span-5 lg:sticky lg:top-8 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge badge-outline uppercase text-xs font-semibold tracking-wider">{{product.gender}}</span>
+           @for (tag of product.tags; track tag) {
+            <span class="badge badge-ghost uppercase text-xs">{{ tag }}</span>
+          }
+      </div>
+      <div>
+        <h1 class="text-2xl sm:text-3xl text-base-content font-bold font-montserrat leading-tight">{{product.title}}</h1>
+        <span class="text-3xl font-extrabold text-secondary mt-2">{{product.price| currency:'USD':'symbol':'1.2-2'}}</span><br/>
+      </div>
+      <div class="divider my-0"></div>
+      <div class="flex flex-col gap-2.5">
+        <div class="flex justify-between items-center">
+          <span class="text-sm font-semibold uppercase tracking-wide text-base-content/80">Select Size</span>
+          @if(selectedSizeObj() ){
+            <span class="text-1xl font-medium text-base-content/60">
+              {{selectedSizeObj()?.stock}} Available.
+            </span>
+          }
+        </div>
+        <div class="grid grid-cols-4 gap-2.5">
+          @for(item of sortedSizeStock(); track item.id){
+            <button
+              type="button"
+              (click)="selectSize(item)"
+               [disabled]="item.stock === 0"
+                class="btn btn-md font-bold transition-all"
+                [class.btn-secondary]="selectedSizeId() === item.id"
+                [class.text-white]="selectedSizeId() === item.id"
+                [class.btn-outline]="selectedSizeId() !== item.id"
+                [class.line-through]="item.stock === 0"
+            >
+              {{item.size}}
+            </button>
+          }
+        </div>
+         @if (!selectedSizeId()) {
+            <p class="text-xs text-warning">Please choose a size to continue</p>
+          }
+      </div>
+       <p class="font-montserrat text-justify">{{product.description}}</p>
        <div class="divider"></div>
-        <span class="text-4xl font-extrabold text-secondary">{{productResource.value().price| currency:'USD':'symbol':'1.2-2'}}</span><br/>
        <button class="btn btn-secondary font-montserrat text-white px-5 py-1">Add To Card</button>
      </div>
     </div>

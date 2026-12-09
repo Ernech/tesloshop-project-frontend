@@ -1,30 +1,64 @@
-<div class="relative w-full max-w-2xl mx-auto overflow-hidden rounded-xl shadow-lg">
+<div class="flex flex-col gap-3 w-full max-w-2xl mx-auto">
+  <div class="relative group w-full overflow-hidden rounded-2xl bg-base-200 shadow-sm">
+    <div
+      #carouselTrack
+      (scroll)="onScroll()"
+      class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar aspect-4/5"
+    >
+      @for (image of images(); track image; let i = $index) {
+        <div class="w-full h-full shrink-0 snap-center">
+          <img
+            [src]="image | productImage"
+            [alt]="'Product view ' + (i + 1)"
+            class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+          />
+        </div>
+      }
+    </div>
 
-  <div
-    #carouselTrack
-    (scroll)="onScroll()"
-    class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar"
-  >
-    @for (image of images(); track image; let i = $index) {
-      <div class="w-full h-full shrink-0 snap-center">
-        <img
-          [src]="image | productImage"
-          alt="Product Image"
-          class="w-full h-64 md:h-full object-cover"
-        />
-      </div>
-    }
-  </div>
-
-  <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
-    @for (image of images(); track image; let i = $index) {
+    @if (images().length > 1) {
       <button
         type="button"
-        [attr.aria-label]="'Slide ' + (i + 1)"
-        (click)="goToSlide(i)"
-        class="h-3 rounded-full transition-all duration-300"
-        [class]="activeIndex() === i ? 'w-6 bg-black' : 'w-3 bg-gray-400 hover:bg-gray-500'"
-      ></button>
+        aria-label="Previous image"
+        (click)="goToSlide(activeIndex() > 0 ? activeIndex() - 1 : images().length - 1)"
+        class="btn btn-circle btn-sm bg-base-100/80 hover:bg-base-100 border-none shadow-md absolute left-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity"
+      >
+        ❮
+      </button>
+
+      <button
+        type="button"
+        aria-label="Next image"
+        (click)="goToSlide(activeIndex() < images().length - 1 ? activeIndex() + 1 : 0)"
+        class="btn btn-circle btn-sm bg-base-100/80 hover:bg-base-100 border-none shadow-md absolute right-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity"
+      >
+        ❯
+      </button>
+
+      <span class="badge badge-neutral badge-sm bg-black/60 text-white border-none absolute bottom-3 right-3">
+        {{ activeIndex() + 1 }} / {{ images().length }}
+      </span>
     }
   </div>
+  @if (images().length > 1) {
+    <div class="flex gap-2.5 overflow-x-auto py-1 no-scrollbar">
+      @for (image of images(); track image; let i = $index) {
+        <button
+          type="button"
+          [attr.aria-label]="'View image ' + (i + 1)"
+          (click)="goToSlide(i)"
+          class="relative w-16 h-20 sm:w-20 sm:h-24 shrink-0 rounded-xl overflow-hidden border-2 transition-all duration-200"
+          [class]="activeIndex() === i
+            ? 'border-secondary ring-2 ring-secondary/30 opacity-100'
+            : 'border-transparent opacity-60 hover:opacity-100'"
+        >
+          <img
+            [src]="image | productImage"
+            [alt]="'Thumbnail ' + (i + 1)"
+            class="w-full h-full object-cover"
+          />
+        </button>
+      }
+    </div>
+  }
 </div>
