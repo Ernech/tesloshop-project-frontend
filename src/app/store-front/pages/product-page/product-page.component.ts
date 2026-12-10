@@ -18,6 +18,7 @@ export class ProductPageComponent {
   activatedRoute= inject(ActivatedRoute);
   productService = inject(ProductsService)
   idSlug = this.activatedRoute.snapshot.paramMap.get('idSlug');
+  maxStock = signal<number>(0);
 
   selectedSizeId = signal<string|null>(null);
   quantity = signal(1);
@@ -50,9 +51,16 @@ export class ProductPageComponent {
     if(this.selectedSizeObj()?.id===sizeStock.id) return;
     if(sizeStock.stock<0) return;
     this.selectedSizeId.set(sizeStock.id);
+    this.maxStock.set(sizeStock.stock)
     if (this.quantity() > sizeStock.stock) {
       this.quantity.set(1);
     }
   }
 
+  updateQuantity(quantity:number){
+    this.quantity.update(q=>q+quantity)
+  }
+  addToCart(){
+
+  }
  }

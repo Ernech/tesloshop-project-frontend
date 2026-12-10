@@ -52,9 +52,56 @@
             <p class="text-xs text-warning">Please choose a size to continue</p>
           }
       </div>
-       <p class="font-montserrat text-justify">{{product.description}}</p>
-       <div class="divider"></div>
-       <button class="btn btn-secondary font-montserrat text-white px-5 py-1">Add To Card</button>
+      <div class="flex flex-col sm:flex-row gap-3 mt-2">
+        <div class="join border border-base-300 rounded self-start sm:self-auto">
+            <button
+              type="button"
+              class="btn btn-ghost join-item px-4"
+              [disabled]="!selectedSizeId() || quantity() <= 1"
+              (click)="updateQuantity(-1)"
+              aria-label="Decrease quantity"
+              >
+              -
+            </button>
+            <span class="join-item flex items-center justify-center px-4 font-bold min-w-12">
+              {{ quantity() }}
+            </span>
+            <button
+              type="button"
+              class="btn btn-ghost join-item px-4"
+              [disabled]="!selectedSizeId() || quantity() >= maxStock()"
+              (click)="updateQuantity(1)"
+              aria-label="Increase quantity"
+              >
+              +
+            </button>
+        </div>
+         <button
+            type="button"
+            (click)="addToCart()"
+            [disabled]="!selectedSizeId()"
+            class="btn btn-secondary text-white flex-1 font-bold tracking-wide"
+          >
+            {{ selectedSizeId() ? 'Add to Cart' : 'Select a Size' }}
+          </button>
+      </div>
+       <div class="mt-2 space-y-3">
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-base-content/80">
+            Description
+          </h3>
+          <p class="text-sm sm:text-base text-base-content/80 leading-relaxed">
+            {{ product.description }}
+          </p>
+        </div>
+       <div class="collapse collapse-arrow bg-base-200/60 rounded-xl">
+          <input type="checkbox" />
+          <div class="collapse-title text-sm font-semibold">
+            Shipping & Returns
+          </div>
+          <div class="collapse-content text-xs text-base-content/75">
+            <p>Free standard shipping on orders over $100. Easy 30-day returns.</p>
+          </div>
+        </div>
      </div>
     </div>
   }
