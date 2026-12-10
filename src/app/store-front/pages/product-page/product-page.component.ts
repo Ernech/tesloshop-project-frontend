@@ -5,12 +5,13 @@ import { ProductsService } from '@products/services/products.service';
 import { ProductCarouselComponent } from "@products/components/product-carousel/product-carousel.component";
 import { CurrencyPipe, UpperCasePipe } from '@angular/common';
 import { SizeStock } from '@products/interfaces/product.interface';
+import { ProductPageSkeleton } from '@products/components/product-page-skeleton/product-page-skeleton';
 
 const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
 @Component({
   selector: 'app-product-page',
-  imports: [ProductCarouselComponent, CurrencyPipe],
+  imports: [ProductCarouselComponent, CurrencyPipe, ProductPageSkeleton],
   templateUrl: './product-page.component.html',
 })
 export class ProductPageComponent {

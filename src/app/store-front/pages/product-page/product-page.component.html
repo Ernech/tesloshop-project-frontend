@@ -1,108 +1,89 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 font-montserrat">
   @if(productResource.isLoading()){
-    <div class="flex justify-center items-center h-screen">
-      <span class="loading loading-spinner loading-lg"></span>
-    </div>
+  <product-page-skeleton />
   }
 
   @if(productResource.hasValue()) {
-    @let product = productResource.value();
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-7 bg-base-200/50 rounded-2xl p-4">
-        <product-carousel [images]="product.images"/>
-      </div>
-     <div class="lg:col-span-5 lg:sticky lg:top-8 flex flex-col gap-5">
+  @let product = productResource.value();
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <div class="lg:col-span-7 bg-base-200/50 rounded-2xl p-4">
+      <product-carousel [images]="product.images" />
+    </div>
+    <div class="lg:col-span-5 lg:sticky lg:top-8 flex flex-col gap-5">
       <div class="flex flex-wrap items-center gap-2">
         <span class="badge badge-outline uppercase text-xs font-semibold tracking-wider">{{product.gender}}</span>
-           @for (tag of product.tags; track tag) {
-            <span class="badge badge-ghost uppercase text-xs">{{ tag }}</span>
-          }
+        @for (tag of product.tags; track tag) {
+        <span class="badge badge-ghost uppercase text-xs">{{ tag }}</span>
+        }
       </div>
       <div>
-        <h1 class="text-2xl sm:text-3xl text-base-content font-bold font-montserrat leading-tight">{{product.title}}</h1>
-        <span class="text-3xl font-extrabold text-secondary mt-2">{{product.price| currency:'USD':'symbol':'1.2-2'}}</span><br/>
+        <h1 class="text-2xl sm:text-3xl text-base-content font-bold font-montserrat leading-tight">{{product.title}}
+        </h1>
+        <span class="text-3xl font-extrabold text-secondary mt-2">{{product.price|
+          currency:'USD':'symbol':'1.2-2'}}</span><br />
       </div>
       <div class="divider my-0"></div>
       <div class="flex flex-col gap-2.5">
         <div class="flex justify-between items-center">
           <span class="text-sm font-semibold uppercase tracking-wide text-base-content/80">Select Size</span>
           @if(selectedSizeObj() ){
-            <span class="text-1xl font-medium text-base-content/60">
-              {{selectedSizeObj()?.stock}} Available.
-            </span>
+          <span class="text-1xl font-medium text-base-content/60">
+            {{selectedSizeObj()?.stock}} Available.
+          </span>
           }
         </div>
         <div class="grid grid-cols-4 gap-2.5">
           @for(item of sortedSizeStock(); track item.id){
-            <button
-              type="button"
-              (click)="selectSize(item)"
-               [disabled]="item.stock === 0"
-                class="btn btn-md font-bold transition-all"
-                [class.btn-secondary]="selectedSizeId() === item.id"
-                [class.text-white]="selectedSizeId() === item.id"
-                [class.btn-outline]="selectedSizeId() !== item.id"
-                [class.line-through]="item.stock === 0"
-            >
-              {{item.size}}
-            </button>
+          <button type="button" (click)="selectSize(item)" [disabled]="item.stock === 0"
+            class="btn btn-md font-bold transition-all" [class.btn-secondary]="selectedSizeId() === item.id"
+            [class.text-white]="selectedSizeId() === item.id" [class.btn-outline]="selectedSizeId() !== item.id"
+            [class.line-through]="item.stock === 0">
+            {{item.size}}
+          </button>
           }
         </div>
-         @if (!selectedSizeId()) {
-            <p class="text-xs text-warning">Please choose a size to continue</p>
-          }
+        @if (!selectedSizeId()) {
+        <p class="text-xs text-warning">Please choose a size to continue</p>
+        }
       </div>
       <div class="flex flex-col sm:flex-row gap-3 mt-2">
         <div class="join border border-base-300 rounded self-start sm:self-auto">
-            <button
-              type="button"
-              class="btn btn-ghost join-item px-4"
-              [disabled]="!selectedSizeId() || quantity() <= 1"
-              (click)="updateQuantity(-1)"
-              aria-label="Decrease quantity"
-              >
-              -
-            </button>
-            <span class="join-item flex items-center justify-center px-4 font-bold min-w-12">
-              {{ quantity() }}
-            </span>
-            <button
-              type="button"
-              class="btn btn-ghost join-item px-4"
-              [disabled]="!selectedSizeId() || quantity() >= maxStock()"
-              (click)="updateQuantity(1)"
-              aria-label="Increase quantity"
-              >
-              +
-            </button>
-        </div>
-         <button
-            type="button"
-            (click)="addToCart()"
-            [disabled]="!selectedSizeId()"
-            class="btn btn-secondary text-white flex-1 font-bold tracking-wide"
-          >
-            {{ selectedSizeId() ? 'Add to Cart' : 'Select a Size' }}
+          <button type="button" class="btn btn-ghost join-item px-4" [disabled]="!selectedSizeId() || quantity() <= 1"
+            (click)="updateQuantity(-1)" aria-label="Decrease quantity">
+            -
           </button>
+          <span class="join-item flex items-center justify-center px-4 font-bold min-w-12">
+            {{ quantity() }}
+          </span>
+          <button type="button" class="btn btn-ghost join-item px-4"
+            [disabled]="!selectedSizeId() || quantity() >= maxStock()" (click)="updateQuantity(1)"
+            aria-label="Increase quantity">
+            +
+          </button>
+        </div>
+        <button type="button" (click)="addToCart()" [disabled]="!selectedSizeId()"
+          class="btn btn-secondary text-white flex-1 font-bold tracking-wide">
+          {{ selectedSizeId() ? 'Add to Cart' : 'Select a Size' }}
+        </button>
       </div>
-       <div class="mt-2 space-y-3">
-          <h3 class="text-sm font-semibold uppercase tracking-wide text-base-content/80">
-            Description
-          </h3>
-          <p class="text-sm sm:text-base text-base-content/80 leading-relaxed">
-            {{ product.description }}
-          </p>
+      <div class="mt-2 space-y-3">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-base-content/80">
+          Description
+        </h3>
+        <p class="text-sm sm:text-base text-base-content/80 leading-relaxed">
+          {{ product.description }}
+        </p>
+      </div>
+      <div class="collapse collapse-arrow bg-base-200/60 rounded-xl">
+        <input type="checkbox" />
+        <div class="collapse-title text-sm font-semibold">
+          Shipping & Returns
         </div>
-       <div class="collapse collapse-arrow bg-base-200/60 rounded-xl">
-          <input type="checkbox" />
-          <div class="collapse-title text-sm font-semibold">
-            Shipping & Returns
-          </div>
-          <div class="collapse-content text-xs text-base-content/75">
-            <p>Free standard shipping on orders over $100. Easy 30-day returns.</p>
-          </div>
+        <div class="collapse-content text-xs text-base-content/75">
+          <p>Free standard shipping on orders over $100. Easy 30-day returns.</p>
         </div>
-     </div>
+      </div>
     </div>
+  </div>
   }
 </div>
