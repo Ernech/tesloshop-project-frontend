@@ -4,7 +4,7 @@ import { HomePageComponent } from "./pages/home-page/home-page.component";
 import { GenderPageComponent } from "./pages/gender-page/gender-page.component";
 import { ProductPageComponent } from "./pages/product-page/product-page.component";
 import { NotFoundPageComponent } from "./pages/not-found-page/not-found-page.component";
-import { ShoppingCartPageComponent } from "../shopping-cart/pages/ShoppingCartPageComponent/ShoppingCartPageComponent";
+import { ShoppingCartPageComponent } from "../shopping-cart/pages/shopping-cart-page-component/shopping-cart-page-component";
 
 export const storeFrontRoutes:Routes=[
   {

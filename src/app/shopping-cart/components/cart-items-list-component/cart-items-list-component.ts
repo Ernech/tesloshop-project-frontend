@@ -1,8 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { ShoppingCartItem } from '../../interfaces/shopping-cart.interface';
 
 @Component({
-  selector: 'app-cart-items-list-component',
+  selector: 'cart-items-list-component',
   imports: [],
   templateUrl: './cart-items-list-component.html',
 })
-export class CartItemsListComponent {}
+export class CartItemsListComponent {
+
+  cartItems = input<ShoppingCartItem[]>([]);
+
+}

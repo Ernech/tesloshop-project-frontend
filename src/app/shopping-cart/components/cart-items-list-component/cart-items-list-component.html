@@ -1,1 +1,8 @@
-<p>cart-items-list-component works!</p>,
+<div>
+  @if (cartItems().length===0) {
+    <span>Empty cart</span>
+  }
+  @else{
+    <span>Cart Has items</span>
+  }
+</div>

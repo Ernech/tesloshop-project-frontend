@@ -2,13 +2,13 @@ import { Size } from "@products/interfaces/product.interface";
 
 export interface ShoppingCart {
   id:               string;
-  items:            Item[];
+  items:            ShoppingCartItem[];
   totalItems:       number;
   totalAmount:      number;
   hasAnyStockIssue: boolean;
 }
 
-export interface Item {
+export interface ShoppingCartItem {
   id:             string;
   productId:      string;
   title:          string;

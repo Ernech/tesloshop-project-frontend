@@ -1,0 +1,11 @@
+<div class="max-w-8xl mx-auto px-3 sm:px-10 py-8 font-montserrat">
+  <h1 class="text-2xl text-secondary font-bold py-2">Your Cart</h1>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+    <div class="lg:col-span-8">
+      <cart-items-list-component [cartItems]="rawData.items" />
+    </div>
+    <div class="lg:col-span-4">
+      cart summary
+    </div>
+  </div>
+</div>
