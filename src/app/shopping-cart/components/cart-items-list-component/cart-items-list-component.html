@@ -3,6 +3,8 @@
     <span>Empty cart</span>
   }
   @else{
-    <span>Cart Has items</span>
+    @for (item of cartItems(); track item.id) {
+      <cart-item-component [cartItem]="item"  />
+    }
   }
 </div>
