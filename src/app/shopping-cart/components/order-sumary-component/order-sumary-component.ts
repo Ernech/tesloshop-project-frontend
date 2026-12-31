@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-order-sumary-component',
+  selector: 'order-sumary-component',
   imports: [],
   templateUrl: './order-sumary-component.html',
 })

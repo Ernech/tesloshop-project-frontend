@@ -1,1 +1,38 @@
-<p>order-sumary-component works!</p>,
+<div class="flex flex-col gap-2 w-full h-fit font-montserrat bg-base-200 border border-base-content/10 rounded-2xl p-6 shadow-lg">
+  <h2 class="text-xl text-secondary font-bold tracking-tight">Order Summary</h2>
+  <div class="flex flex-col gap-2.5 text-sm mt-1">
+    <div class="flex justify-between items-center text-base-content/80">
+      <span>Subtotal (2 Items):</span>
+      <span class="font-semibold text-base-content tabular-nums">$350</span>
+    </div>
+
+    <div class="flex justify-between items-center text-base-content/80">
+      <span>Shipping:</span>
+      <span class="badge badge-success badge-soft font-semibold">Free</span>
+    </div>
+      <div class="flex justify-between items-center text-base-content/80">
+      <span>Estimated Taxes:</span>
+      <span class="text-xs italic text-base-content/60">Calculated at checkout</span>
+    </div>
+
+  </div>
+  <div class="divider my-1"></div>
+  <div class="flex justify-between items-baseline">
+    <span class="text-base font-bold">Total <span class="text-xs font-normal text-base-content/60">(USD)</span>:</span>
+    <span class="text-2xl font-extrabold text-secondary tabular-nums">$350.00</span>
+  </div>
+   <button class="btn btn-secondary btn-block mt-2 font-bold text-base">Go To Checkout</button>
+   <div class="flex flex-col items-center gap-1.5 mt-2 pt-3 border-t border-base-content/10 text-xs text-base-content/60">
+    <div class="flex items-center gap-1.5">
+      <svg xmlns="http://w3.org" class="h-3.5 w-3.5 text-success" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+      </svg>
+      <span>Secure checkout powered by <strong class="text-base-content/80">Stripe</strong></span>
+    </div>
+    <div class="flex gap-2 opacity-75 font-semibold tracking-wider text-[10px]">
+      <span class="px-1.5 py-0.5 rounded bg-base-300">VISA</span>
+      <span class="px-1.5 py-0.5 rounded bg-base-300">MASTERCARD</span>
+      <span class="px-1.5 py-0.5 rounded bg-base-300">AMEX</span>
+    </div>
+  </div>
+</div>

@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { CartItemsListComponent } from '../../components/cart-items-list-component/cart-items-list-component';
 import { ShoppingCart } from '../../interfaces/shopping-cart.interface';
 import { Size } from '@products/interfaces/product.interface';
+import { OrderSumaryComponent } from '../../components/order-sumary-component/order-sumary-component';
 
 @Component({
   selector: 'app-shopping-cart-page-component',
-  imports: [CartItemsListComponent],
+  imports: [CartItemsListComponent, OrderSumaryComponent],
   templateUrl: './shopping-cart-page-component.html',
 })
 export class ShoppingCartPageComponent {
